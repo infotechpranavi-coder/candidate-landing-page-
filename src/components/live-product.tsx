@@ -46,116 +46,116 @@ type Dashboard = {
 
 const dashboards: Dashboard[] = [
   {
-    title: "Revenue Signal",
-    subtitle: "Forecast and pipeline clarity",
+    title: "Talent Signal",
+    subtitle: "Pipeline quality and availability",
     icon: LineChart,
     accent: "blue",
     summary:
-      "Enterprise pipeline is healthy, but two late-stage deals need legal and security movement before Friday.",
-    decision: "Pull $820K forward by unblocking security review",
-    primaryMetric: "$4.82M",
-    primaryLabel: "weighted pipeline",
+      "Engineering pipeline is healthy, but two finalist candidates need faster interview decisions before market availability drops.",
+    decision: "Move 14 verified candidates into hiring-manager review",
+    primaryMetric: "86%",
+    primaryLabel: "qualified talent match",
     confidence: 86,
-    risk: "Medium risk: 3 commit deals have no legal owner",
-    impact: "+18.4% forecast coverage",
-    owner: "RevOps and Legal",
-    evidence: ["CRM stage changed", "Usage rose 22%", "Security ticket idle"],
+    risk: "Medium risk: 3 priority roles have no panel owner",
+    impact: "+18.4% shortlist quality",
+    owner: "Recruiting and Hiring Managers",
+    evidence: ["ATS stage changed", "Skills score rose 22%", "Panel slot idle"],
     actions: [
-      "Assign legal owner to Northstar",
-      "Send security packet to Orbital",
-      "Refresh Friday forecast narrative"
+      "Assign panel owner to Platform role",
+      "Send skills packet to hiring manager",
+      "Refresh Friday hiring forecast"
     ],
-    timeline: ["Usage spike", "Buying group active", "Legal delay", "Commit path"],
+    timeline: ["Sourced", "Verified", "Panel delay", "Offer path"],
     bars: [42, 58, 66, 74, 63, 82, 76, 91]
   },
   {
     title: "AI Briefing",
-    subtitle: "Executive copilot",
+    subtitle: "Hiring decision copilot",
     icon: Bot,
     accent: "indigo",
     summary:
-      "The assistant turned open CRM notes, support signals, and usage events into a board-ready account brief.",
-    decision: "Send CFO-ready expansion brief with source links",
+      "The assistant turned resumes, interview notes, assessments, and compensation signals into a hiring-manager-ready brief.",
+    decision: "Send role-fit brief with verified evidence links",
     primaryMetric: "91%",
-    primaryLabel: "answer confidence",
+    primaryLabel: "fit confidence",
     confidence: 91,
-    risk: "Low risk: all claims have linked evidence",
-    impact: "12 hours saved this week",
-    owner: "Chief of Staff",
-    evidence: ["Source links", "Role permissions", "Account history"],
+    risk: "Low risk: all claims have linked candidate evidence",
+    impact: "12 recruiter hours saved",
+    owner: "Talent Operations",
+    evidence: ["Portfolio links", "Assessment results", "Interview history"],
     actions: [
-      "Approve board-pack paragraph",
-      "Attach account evidence",
-      "Push summary to Slack channel"
+      "Approve hiring-manager summary",
+      "Attach candidate evidence",
+      "Push slate summary to recruiting channel"
     ],
-    timeline: ["Gather context", "Rank evidence", "Draft narrative", "Ready"],
+    timeline: ["Gather profile", "Rank evidence", "Draft brief", "Ready"],
     bars: [38, 46, 59, 68, 78, 83, 89, 94]
   },
   {
     title: "Workflow Control",
-    subtitle: "Autonomous operations",
+    subtitle: "Recruiting automation",
     icon: Workflow,
     accent: "rose",
     summary:
-      "Approvals, renewal risk checks, and sales handoffs are being routed without another spreadsheet ritual.",
-    decision: "Close 19 waiting approvals before next standup",
+      "Screening, interview coordination, feedback collection, and offer approvals are routed without spreadsheet follow-up.",
+    decision: "Close 19 waiting feedback loops before standup",
     primaryMetric: "427",
-    primaryLabel: "tasks completed",
+    primaryLabel: "recruiting tasks completed",
     confidence: 78,
-    risk: "High attention: finance approval queue is growing",
-    impact: "31% faster handoffs",
-    owner: "Revenue Operations",
-    evidence: ["Approval SLA", "Slack handoff", "Finance queue"],
+    risk: "High attention: interview feedback queue is growing",
+    impact: "31% faster stage movement",
+    owner: "Recruiting Operations",
+    evidence: ["Feedback SLA", "Panel handoff", "Offer queue"],
     actions: [
-      "Escalate finance exceptions",
-      "Auto-close stale enrichment tasks",
-      "Route renewal packet to success"
+      "Escalate overdue interview feedback",
+      "Auto-close stale screening tasks",
+      "Route offer packet to compensation"
     ],
-    timeline: ["Trigger", "Validate", "Route", "Close loop"],
+    timeline: ["Screen", "Validate", "Route", "Close loop"],
     bars: [52, 70, 61, 86, 73, 58, 88, 79]
   },
   {
-    title: "Board Reporting",
-    subtitle: "Narratives and metric lineage",
+    title: "Workforce Reporting",
+    subtitle: "Hiring reports",
     icon: FileBarChart,
     accent: "amber",
     summary:
-      "The report explains what changed, why it changed, and which operating moves leadership should inspect.",
-    decision: "Publish Monday pack after metric lineage review",
+      "The report explains hiring velocity, quality movement, and where leaders should remove friction.",
+    decision: "Publish Monday hiring pack",
     primaryMetric: "7 min",
-    primaryLabel: "to refresh pack",
+    primaryLabel: "to refresh hiring pack",
     confidence: 83,
-    risk: "Medium risk: churn definition changed in warehouse",
-    impact: "37% less reporting work",
-    owner: "Finance Analytics",
-    evidence: ["Metric lineage", "Warehouse diff", "Board template"],
+    risk: "Medium risk: quality definition changed",
+    impact: "37% less recruiting reporting",
+    owner: "People Analytics",
+    evidence: ["Metric lineage", "ATS diff", "Leadership template"],
     actions: [
-      "Verify churn calculation",
-      "Lock Monday executive narrative",
-      "Notify owners of changed assumptions"
+      "Verify quality calculation",
+      "Lock Monday workforce narrative",
+      "Notify recruiters of assumption changes"
     ],
     timeline: ["Sync data", "Detect change", "Explain variance", "Publish"],
     bars: [61, 57, 75, 69, 84, 72, 88, 93]
   },
   {
-    title: "Team Rhythm",
-    subtitle: "Live operating cadence",
+    title: "Recruiter Rhythm",
+    subtitle: "Live hiring cadence",
     icon: UsersRound,
     accent: "emerald",
     summary:
-      "Sales, success, finance, and product are working from the same account truth instead of separate versions.",
-    decision: "Focus the next meeting on 4 accounts, not 40 updates",
+      "Recruiters, hiring managers, and leaders work from the same candidate truth.",
+    decision: "Focus next meeting on 4 blockers",
     primaryMetric: "64",
-    primaryLabel: "wins coordinated",
+    primaryLabel: "hires coordinated",
     confidence: 88,
-    risk: "Low risk: team ownership is clear",
+    risk: "Low risk: recruiter ownership is clear",
     impact: "22 hours saved weekly",
-    owner: "Revenue Leadership",
-    evidence: ["Meeting notes", "Owner activity", "Customer health"],
+    owner: "Talent Leadership",
+    evidence: ["Intake notes", "Owner activity", "Candidate health"],
     actions: [
-      "Pin top 4 account moves",
+      "Pin top 4 hiring moves",
       "Move routine updates async",
-      "Share customer-health exceptions"
+      "Share readiness exceptions"
     ],
     timeline: ["Align", "Prioritize", "Assign", "Follow through"],
     bars: [46, 62, 55, 77, 81, 69, 90, 86]
@@ -180,32 +180,32 @@ const accentStyles: Record<
     ring: "ring-blue-400/40"
   },
   indigo: {
-    chip: "border-indigo-200 bg-indigo-50 text-indigo-700",
-    icon: "bg-indigo-500 text-white",
-    bar: "from-indigo-500 to-sky-400",
-    soft: "bg-indigo-50 text-indigo-700",
-    ring: "ring-indigo-400/40"
+    chip: "border-sky-200 bg-sky-50 text-sky-700",
+    icon: "bg-sky-500 text-white",
+    bar: "from-sky-500 to-cyan-400",
+    soft: "bg-sky-50 text-sky-700",
+    ring: "ring-sky-400/40"
   },
   rose: {
-    chip: "border-rose-200 bg-rose-50 text-rose-700",
-    icon: "bg-rose-500 text-white",
-    bar: "from-rose-500 to-orange-400",
-    soft: "bg-rose-50 text-rose-700",
-    ring: "ring-rose-400/40"
+    chip: "border-blue-200 bg-blue-50 text-blue-700",
+    icon: "bg-blue-600 text-white",
+    bar: "from-blue-600 to-sky-400",
+    soft: "bg-blue-50 text-blue-700",
+    ring: "ring-blue-400/40"
   },
   amber: {
-    chip: "border-amber-200 bg-amber-50 text-amber-800",
-    icon: "bg-amber-400 text-zinc-950",
-    bar: "from-amber-400 to-lime-400",
-    soft: "bg-amber-50 text-amber-800",
-    ring: "ring-amber-400/40"
+    chip: "border-cyan-200 bg-cyan-50 text-cyan-800",
+    icon: "bg-orange-400 text-white",
+    bar: "from-cyan-400 to-blue-400",
+    soft: "bg-cyan-50 text-cyan-800",
+    ring: "ring-cyan-400/40"
   },
   emerald: {
-    chip: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    icon: "bg-emerald-500 text-white",
-    bar: "from-emerald-500 to-blue-400",
-    soft: "bg-emerald-50 text-emerald-700",
-    ring: "ring-emerald-400/40"
+    chip: "border-sky-200 bg-sky-50 text-sky-700",
+    icon: "bg-sky-600 text-white",
+    bar: "from-sky-500 to-blue-400",
+    soft: "bg-sky-50 text-sky-700",
+    ring: "ring-sky-400/40"
   }
 };
 
@@ -224,7 +224,7 @@ export function LiveProduct({ compact = false }: { compact?: boolean }) {
       () => setActive((value) => (value + 1) % dashboards.length),
       5200
     );
-    const pulse = window.setInterval(() => setTick((value) => value + 1), 700);
+    const pulse = window.setInterval(() => setTick((value) => value + 1), 1600);
 
     return () => {
       window.clearInterval(rotation);
@@ -252,8 +252,8 @@ export function LiveProduct({ compact = false }: { compact?: boolean }) {
       <div className="absolute inset-x-4 top-8 h-[22rem] rounded-lg bg-[radial-gradient(circle_at_18%_25%,rgba(59,130,246,0.22),transparent_32%),radial-gradient(circle_at_74%_18%,rgba(99,102,241,0.18),transparent_30%),radial-gradient(circle_at_58%_82%,rgba(244,114,182,0.16),transparent_28%)]" />
       <div className="absolute inset-x-8 bottom-8 h-24 rounded-[50%] bg-zinc-900/10 blur-3xl" />
 
-      <div className="absolute left-1/2 top-0 w-[min(94vw,920px)] -translate-x-1/2 origin-top scale-[0.85]">
-        <div className="mb-3 grid gap-2 sm:grid-cols-5">
+      <div className="absolute left-1/2 top-0 w-[min(96vw,980px)] -translate-x-1/2 origin-top scale-[0.82] sm:scale-[0.86] lg:scale-90">
+        <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {dashboards.map((dashboard, index) => {
             const Icon = dashboard.icon;
             const isActive = active === index;
@@ -263,7 +263,7 @@ export function LiveProduct({ compact = false }: { compact?: boolean }) {
                 className={cn(
                   "group flex min-h-14 items-center gap-2.5 rounded-lg border bg-white/82 p-2.5 text-left shadow-premium-sm backdrop-blur transition",
                   isActive
-                    ? "border-zinc-950 ring-2"
+                    ? "border-orange-500 ring-2"
                     : "border-zinc-200 hover:border-zinc-300",
                   isActive && accentStyles[dashboard.accent].ring
                 )}
@@ -276,16 +276,16 @@ export function LiveProduct({ compact = false }: { compact?: boolean }) {
                     "flex size-8 shrink-0 items-center justify-center rounded-lg transition",
                     isActive
                       ? accentStyles[dashboard.accent].icon
-                      : "bg-zinc-100 text-zinc-500 group-hover:bg-zinc-950 group-hover:text-white"
+                      : "bg-orange-50 text-orange-500 group-hover:bg-orange-500 group-hover:text-white"
                   )}
                 >
                   <Icon className="size-4" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-zinc-950">
+                  <span className="block truncate text-xs font-semibold text-zinc-950">
                     {dashboard.title}
                   </span>
-                  <span className="block truncate text-xs text-zinc-500">
+                  <span className="block truncate text-[11px] text-zinc-500">
                     {dashboard.subtitle}
                   </span>
                 </span>
@@ -295,7 +295,7 @@ export function LiveProduct({ compact = false }: { compact?: boolean }) {
         </div>
       </div>
 
-      <div className="absolute left-1/2 top-20 w-[min(94vw,920px)] -translate-x-1/2 origin-top scale-[0.85]">
+      <div className="absolute left-1/2 top-24 w-[min(96vw,980px)] -translate-x-1/2 origin-top scale-[0.82] sm:top-20 sm:scale-[0.86] lg:scale-90">
         {orderedDashboards.slice(0, 3).map(({ dashboard, index, order }) => {
           const position = positions[order] ?? positions[2];
 
@@ -304,6 +304,7 @@ export function LiveProduct({ compact = false }: { compact?: boolean }) {
               compact={compact}
               dashboard={dashboard}
               index={index}
+              isActive={order === 0}
               key={dashboard.title}
               position={position}
               tick={tick}
@@ -318,6 +319,7 @@ export function LiveProduct({ compact = false }: { compact?: boolean }) {
 type DashboardCardProps = {
   dashboard: Dashboard;
   index: number;
+  isActive: boolean;
   position: (typeof positions)[number];
   tick: number;
   compact: boolean;
@@ -326,6 +328,7 @@ type DashboardCardProps = {
 function DashboardCard({
   dashboard,
   index,
+  isActive,
   position,
   tick,
   compact
@@ -343,7 +346,8 @@ function DashboardCard({
   return (
     <motion.article
       className={cn(
-        "absolute left-0 top-0 w-full overflow-hidden rounded-lg border border-zinc-950 bg-white/50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_8px_32px_rgba(0,0,0,0.1)] backdrop-blur-3xl",
+        "absolute left-0 top-0 w-full overflow-hidden rounded-lg border border-orange-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_8px_32px_rgba(249,115,22,0.12)] backdrop-blur-3xl",
+        isActive ? "bg-white" : "bg-white/35",
         compact ? "p-3" : "p-4 sm:p-5"
       )}
       animate={{
@@ -390,11 +394,11 @@ function DashboardCard({
         )}
       >
         <div className="space-y-3">
-          <div className="rounded-lg border border-zinc-950 bg-white/40 backdrop-blur-md p-3.5 shadow-sm">
+          <div className="rounded-lg border border-orange-500 bg-white/90 backdrop-blur-md p-3.5 shadow-sm">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
-                  Decision signal
+                  Hiring signal
                 </p>
                 <p className="mt-2 max-w-xl text-base font-semibold leading-6 text-zinc-950">
                   {dashboard.decision}
@@ -412,9 +416,9 @@ function DashboardCard({
           </div>
 
           <div className="grid gap-3 md:grid-cols-[0.62fr_1fr]">
-            <div className="rounded-lg border border-zinc-950 bg-white/40 backdrop-blur-md p-3.5 shadow-sm">
+            <div className="rounded-lg border border-orange-500 bg-white/90 backdrop-blur-md p-3.5 shadow-sm">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
-                Core metric
+                  Hiring metric
               </p>
               <div className="mt-3 flex items-end gap-2">
                 <motion.span
@@ -426,7 +430,7 @@ function DashboardCard({
                 >
                   {dashboard.primaryMetric}
                 </motion.span>
-                <ArrowUpRight className="mb-2 size-5 text-emerald-500" />
+                <ArrowUpRight className="mb-2 size-5 text-cyan-500" />
               </div>
               <p className="mt-1 text-sm text-zinc-500">
                 {dashboard.primaryLabel}
@@ -446,10 +450,10 @@ function DashboardCard({
               </div>
             </div>
 
-            <div className="rounded-lg border border-zinc-950 bg-white/40 backdrop-blur-md p-3.5 shadow-sm">
+            <div className="rounded-lg border border-orange-500 bg-white/90 backdrop-blur-md p-3.5 shadow-sm">
               <div className="mb-3 flex items-center justify-between">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
-                  Movement by week
+                  Pipeline movement
                 </p>
                 <Sparkles className="size-4 text-blue-500" />
               </div>
@@ -488,7 +492,7 @@ function DashboardCard({
           </div>
 
           {!compact ? (
-            <div className="rounded-lg border border-zinc-950 bg-white/40 backdrop-blur-md p-3.5 shadow-sm">
+            <div className="rounded-lg border border-orange-500 bg-white/90 backdrop-blur-md p-3.5 shadow-sm">
               <div className="mb-3 flex items-center gap-2">
                 <MessagesSquare className="size-4 text-zinc-500" />
                 <p className="text-sm font-semibold text-zinc-950">
@@ -498,11 +502,11 @@ function DashboardCard({
               <div className="space-y-3">
                 {dashboard.actions.map((action, actionIndex) => (
                   <motion.div
-                    className="flex items-start gap-3 rounded-lg border border-zinc-950 bg-white/50 p-2.5 backdrop-blur-sm"
+                    className="flex items-start gap-3 rounded-lg border border-orange-500 bg-white/50 p-2.5 backdrop-blur-sm"
                     key={action}
                     animate={{
                       borderColor:
-                        (tick + actionIndex) % 3 === 0 ? "#3b82f6" : "#09090b"
+                        (tick + actionIndex) % 3 === 0 ? "#f97316" : "#fb923c"
                     }}
                     transition={{ duration: 0.35 }}
                   >
@@ -516,10 +520,10 @@ function DashboardCard({
             </div>
           ) : null}
 
-          <div className="rounded-lg border border-zinc-950 bg-white/40 p-3.5 text-zinc-950 backdrop-blur-md shadow-sm">
+          <div className="rounded-lg border border-orange-500 bg-white/90 p-3.5 text-orange-950 backdrop-blur-md shadow-sm">
             <div className="mb-3 flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-600">
-                Operating path
+                Hiring path
               </span>
               <Gauge className="size-4 text-blue-300" />
             </div>
@@ -532,7 +536,7 @@ function DashboardCard({
                     <motion.div
                       className={cn(
                         "mb-2 h-1.5 rounded-full",
-                        isCurrent ? "bg-blue-500" : "bg-zinc-950/20"
+                        isCurrent ? "bg-orange-500" : "bg-orange-500/20"
                       )}
                       animate={{ opacity: isCurrent ? [0.55, 1, 0.55] : 0.55 }}
                       transition={{ duration: 1.1, repeat: isCurrent ? Infinity : 0 }}
@@ -563,14 +567,14 @@ function StatusTile({
   tone: "warning" | "success";
 }) {
   return (
-    <div className="rounded-lg border border-zinc-950 bg-white/40 p-4 backdrop-blur-md shadow-sm">
+    <div className="rounded-lg border border-orange-500 bg-white/40 p-4 backdrop-blur-md shadow-sm">
       <div className="mb-3 flex items-center gap-2">
         <span
           className={cn(
             "flex size-8 items-center justify-center rounded-lg",
             tone === "warning"
-              ? "bg-amber-50 text-amber-700"
-              : "bg-emerald-50 text-emerald-700"
+              ? "bg-blue-50 text-blue-700"
+              : "bg-cyan-50 text-cyan-700"
           )}
         >
           <Icon className="size-4" />
@@ -589,17 +593,17 @@ export function MiniWorkflow({ currentStep = -1 }: { currentStep?: number }) {
 
   useEffect(() => {
     if (currentStep !== -1) return;
-    const timer = window.setInterval(() => setTick((value) => value + 1), 500);
+    const timer = window.setInterval(() => setTick((value) => value + 1), 1400);
     return () => window.clearInterval(timer);
   }, [currentStep]);
 
   const steps = [
-    { icon: DatabaseZap, label: "Unify account data", detail: "Syncing 14 sources" },
-    { icon: Bot, label: "Score urgency with AI", detail: "Analyzing risk factors" },
-    { icon: Clock3, label: "Route next action", detail: "Finding best owner" },
-    { icon: Check, label: "Close the loop", detail: "System updated" },
-    { icon: CheckCircle2, label: "Verify execution", detail: "Checking logs" },
-    { icon: MessagesSquare, label: "Notify team", detail: "Sending summary" }
+    { icon: DatabaseZap, label: "AI Match Candidates", detail: "Candidate matched - 98% role compatibility" },
+    { icon: Bot, label: "Analyze Resume Fit", detail: "Interview confirmed - 12 candidates today" },
+    { icon: Clock3, label: "Recommend Top Talent", detail: "New talent available - Senior React Developer" },
+    { icon: Check, label: "Schedule Interviews", detail: "Offer acceptance score - 91% predicted" },
+    { icon: CheckCircle2, label: "Predict Offer Success", detail: "Modeling salary and timing signals" },
+    { icon: MessagesSquare, label: "Notify Hiring Team", detail: "Sending priority hiring alert" }
   ];
 
   return (
@@ -625,20 +629,12 @@ export function MiniWorkflow({ currentStep = -1 }: { currentStep?: number }) {
           >
             {/* Live scanning line effect for active state */}
             {active && (
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-400/10 to-transparent skew-x-12"
-                animate={{ x: ["-200%", "200%"] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-              />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-400/10 to-transparent skew-x-12" />
             )}
             
             {/* Ambient glow for active state */}
             {active && (
-              <motion.div
-                className="absolute -inset-1 bg-gradient-to-r from-blue-500/20 to-emerald-500/20 blur-xl"
-                animate={{ opacity: [0.5, 0.8, 0.5] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              />
+              <div className="absolute -inset-1 bg-gradient-to-r from-blue-500/18 to-cyan-500/18 blur-xl" />
             )}
 
             <div
@@ -651,11 +647,7 @@ export function MiniWorkflow({ currentStep = -1 }: { currentStep?: number }) {
             >
               <Icon className="size-4 relative z-10" />
               {active && (
-                <motion.span
-                  className="absolute inset-0 rounded-lg border border-blue-400/50"
-                  animate={{ scale: [1, 1.4, 1], opacity: [0.8, 0, 0.8] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                />
+                <span className="absolute inset-0 rounded-lg border border-blue-400/50 opacity-50" />
               )}
             </div>
             
@@ -677,10 +669,7 @@ export function MiniWorkflow({ currentStep = -1 }: { currentStep?: number }) {
                   </span>
                   <span className="text-xs font-medium text-blue-300">
                     {step.detail}
-                    <motion.span
-                      animate={{ opacity: [0, 1, 0] }}
-                      transition={{ duration: 1.5, repeat: Infinity }}
-                    >...</motion.span>
+                    <span>...</span>
                   </span>
                 </motion.div>
               )}

@@ -26,48 +26,77 @@ import { LiveProduct, MiniWorkflow } from "@/components/live-product";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const logos = ["NOVA", "Helio", "Mercury", "Aster", "Vertex", "Field", "Lumina", "Aura", "Strata", "Nexus", "Pulse", "Zenith"];
+const logos = ["Technology", "Sales & Marketing", "Finance & Accounting", "Healthcare & Education", "Operations & Manufacturing"];
 
 const features = [
   {
     icon: Layers3,
-    title: "One operating graph",
-    text: "Source turns CRM records, product events, support history, and finance data into a single system of context."
+    title: "AI Talent Discovery",
+    text: "Find qualified candidates across all industries and experience levels."
   },
   {
     icon: Bot,
-    title: "AI that knows the business",
-    text: "Every answer is grounded in live company data, permissioned by role, and backed by source links."
+    title: "Intelligent Matching",
+    text: "Match candidates to roles based on skills, experience, and hiring requirements."
   },
   {
     icon: Workflow,
-    title: "Workflows that finish",
-    text: "Trigger approvals, route exceptions, write briefs, and update systems without asking teams to babysit another tool."
+    title: "Hiring Automation",
+    text: "Automate screening, shortlisting, and interview workflows."
   },
   {
     icon: BarChart3,
-    title: "Narrative analytics",
-    text: "Dashboards explain what changed, why it matters, and which move should happen before Monday."
+    title: "Workforce Insights",
+    text: "Track hiring performance, pipeline health, and recruitment outcomes in real time."
   }
 ];
 
-const aiCapabilities = [
-  "Pipeline risk summaries with account-level reasoning",
-  "Board pack drafts that refresh from trusted metrics",
-  "Autonomous handoffs across sales, success, and finance",
-  "Role-aware answers with audit trails and approvals"
+const featureCardStyles = [
+  {
+    bg: "from-cyan-50 via-white to-blue-50",
+    border: "border-cyan-300/70 hover:border-cyan-400",
+    active: "border-cyan-500 shadow-[0_22px_60px_rgba(6,182,212,0.25)]",
+    icon: "from-cyan-500 to-blue-600",
+    glow: "bg-cyan-300/35",
+    text: "text-cyan-700"
+  },
+  {
+    bg: "from-violet-50 via-white to-fuchsia-50",
+    border: "border-violet-300/70 hover:border-violet-400",
+    active: "border-violet-500 shadow-[0_22px_60px_rgba(139,92,246,0.24)]",
+    icon: "from-violet-500 to-fuchsia-500",
+    glow: "bg-violet-300/35",
+    text: "text-violet-700"
+  },
+  {
+    bg: "from-emerald-50 via-white to-teal-50",
+    border: "border-emerald-300/70 hover:border-emerald-400",
+    active: "border-emerald-500 shadow-[0_22px_60px_rgba(16,185,129,0.24)]",
+    icon: "from-emerald-500 to-teal-500",
+    glow: "bg-emerald-300/35",
+    text: "text-emerald-700"
+  },
+  {
+    bg: "from-amber-50 via-white to-orange-50",
+    border: "border-amber-300/70 hover:border-orange-400",
+    active: "border-orange-500 shadow-[0_22px_60px_rgba(249,115,22,0.25)]",
+    icon: "from-amber-400 to-orange-500",
+    glow: "bg-amber-300/35",
+    text: "text-orange-700"
+  }
 ];
 
 const integrations = [
-  "Salesforce",
-  "HubSpot",
-  "Stripe",
+  "Greenhouse",
+  "Lever",
+  "Workday",
   "Snowflake",
   "Slack",
-  "Linear",
-  "Notion",
-  "Segment",
-  "Zendesk",
+  "LinkedIn",
+  "HackerRank",
+  "Codility",
+  "Gem",
+  "HireEZ",
   "Google Workspace",
   "Microsoft Teams",
   "Looker"
@@ -75,35 +104,70 @@ const integrations = [
 
 const integrationAccents = [
   "from-blue-400 via-cyan-300 to-sky-400",
-  "from-indigo-400 via-violet-300 to-fuchsia-400",
-  "from-rose-400 via-orange-300 to-amber-300",
-  "from-emerald-400 via-blue-300 to-cyan-400"
+  "from-violet-400 via-indigo-300 to-blue-400",
+  "from-cyan-400 via-teal-300 to-sky-400",
+  "from-fuchsia-400 via-sky-300 to-blue-400",
+  "from-emerald-400 via-cyan-300 to-blue-400",
+  "from-amber-300 via-sky-300 to-cyan-400"
+];
+
+const integrationCardStyles = [
+  {
+    border: "border-cyan-300/24 hover:border-cyan-200/70",
+    bg: "bg-cyan-300/8 hover:bg-cyan-300/12",
+    glow: "rgba(34,211,238,0.42)",
+    dot: "bg-cyan-300 shadow-[0_0_18px_rgba(103,232,249,0.9)]"
+  },
+  {
+    border: "border-blue-300/24 hover:border-blue-200/70",
+    bg: "bg-blue-300/8 hover:bg-blue-300/12",
+    glow: "rgba(96,165,250,0.42)",
+    dot: "bg-blue-300 shadow-[0_0_18px_rgba(147,197,253,0.9)]"
+  },
+  {
+    border: "border-violet-300/24 hover:border-violet-200/70",
+    bg: "bg-violet-300/8 hover:bg-violet-300/12",
+    glow: "rgba(167,139,250,0.38)",
+    dot: "bg-violet-300 shadow-[0_0_18px_rgba(196,181,253,0.86)]"
+  },
+  {
+    border: "border-teal-300/24 hover:border-teal-200/70",
+    bg: "bg-teal-300/8 hover:bg-teal-300/12",
+    glow: "rgba(45,212,191,0.38)",
+    dot: "bg-teal-300 shadow-[0_0_18px_rgba(94,234,212,0.86)]"
+  },
+  {
+    border: "border-sky-300/24 hover:border-sky-200/70",
+    bg: "bg-sky-300/8 hover:bg-sky-300/12",
+    glow: "rgba(56,189,248,0.42)",
+    dot: "bg-sky-300 shadow-[0_0_18px_rgba(125,211,252,0.9)]"
+  }
 ];
 
 const stories = [
   {
     company: "Northstar Cloud",
     quote:
-      "Source replaced a weekly ritual of spreadsheet archaeology with a live operating rhythm our executives actually trust.",
+      "Source replaced our weekly recruiting status scramble with a live talent view hiring leaders actually trust.",
     name: "Maya Chen",
-    role: "Chief Revenue Officer",
-    result: "31% faster forecast close"
+    role: "Chief People Officer",
+    result: "31% faster time-to-shortlist"
   },
   {
-    company: "Orbital Finance",
+    company: "Orbital Health",
     quote:
-      "The product feels less like a dashboard and more like a very calm chief of staff for every revenue meeting.",
+      "The platform feels less like an ATS report and more like a calm talent strategist for every hiring meeting.",
     name: "Julian Price",
-    role: "VP Revenue Operations",
-    result: "$18M expansion surfaced"
+    role: "VP Talent Acquisition",
+    result: "42% fewer manual updates"
   },
   {
     company: "Brightline AI",
     quote:
-      "Our customer teams now see renewal risk, adoption, open work, and next steps in one place. No more theater.",
+      "Our recruiters now see candidate readiness, skills proof, interview risk, and next actions in one place. No more theater.",
     name: "Priya Raman",
-    role: "Head of Customer Success",
-    result: "22 hours saved weekly"
+    role: "Head of Recruiting Operations",
+    result: "22 recruiter hours saved weekly"
   }
 ];
 
@@ -111,43 +175,43 @@ const pricing = [
   {
     name: "Launch",
     price: "$49",
-    description: "For teams turning scattered data into a reliable weekly operating cadence.",
-    features: ["5 workspaces", "AI summaries", "Core integrations", "Weekly executive reports"],
+    description: "For hiring teams turning scattered candidate data into a reliable weekly recruiting cadence.",
+    features: ["5 hiring workspaces", "AI candidate summaries", "Core ATS integrations", "Weekly hiring reports"],
     cta: "Start free"
   },
   {
     name: "Scale",
     price: "$149",
-    description: "For growing revenue teams that need automation, governance, and deeper analytics.",
-    features: ["Unlimited workflows", "Advanced permissions", "Live board packs", "Priority support"],
+    description: "For growing talent teams that need automation, governance, and deeper recruitment analytics.",
+    features: ["Unlimited hiring workflows", "Advanced permissions", "Live workforce packs", "Priority support"],
     cta: "Try Scale",
     highlighted: true
   },
   {
     name: "Enterprise",
     price: "Custom",
-    description: "For global operators with strict security, custom data models, and complex approvals.",
-    features: ["SSO and SCIM", "Dedicated success", "Custom controls", "Private deployment options"],
-    cta: "Contact sales"
+    description: "For global employers with strict security, custom talent models, and complex hiring approvals.",
+    features: ["SSO and SCIM", "Dedicated implementation", "Custom hiring controls", "Private deployment options"],
+    cta: "Contact team"
   }
 ];
 
 const faqs = [
   {
-    q: "How quickly can Source be live?",
-    a: "Most teams connect their first systems in one afternoon and ship an executive-ready workspace in the first week."
+    q: "How quickly can Source be live for hiring teams?",
+    a: "Most teams connect their ATS and assessment data in one afternoon and ship an executive-ready hiring workspace in the first week."
   },
   {
     q: "Does the AI train on our data?",
-    a: "No. Source uses your data to answer your team, respects permissions, and keeps every generated insight traceable."
+    a: "No. Source uses your hiring data to answer your team, respects permissions, and keeps every candidate insight traceable."
   },
   {
-    q: "Can we keep our existing CRM and BI tools?",
-    a: "Yes. Source sits above your systems, orchestrates work across them, and makes them easier to trust."
+    q: "Can we keep our existing ATS and HRIS?",
+    a: "Yes. Source sits above your hiring systems, orchestrates work across them, and makes recruiting data easier to trust."
   },
   {
     q: "Who is this built for?",
-    a: "Revenue leaders, RevOps, finance, customer success, and founders who want one operating layer for decisions."
+    a: "Talent acquisition leaders, recruiters, hiring managers, people analytics, and executives who need one hiring intelligence layer for decisions."
   }
 ];
 
@@ -164,7 +228,6 @@ export default function Home() {
       <CustomerStories />
       <Pricing />
       <FAQ />
-      <FinalCTA />
       <Footer />
     </>
   );
@@ -174,15 +237,18 @@ function SocialProof() {
   const repeatedLogos = [...logos, ...logos, ...logos];
 
   return (
-    <AnimatedSection className="relative overflow-hidden border-b border-white/10 bg-zinc-950 py-14">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/20 via-zinc-950 to-zinc-950"></div>
+    <AnimatedSection className="relative overflow-hidden border-b border-blue-300/10 bg-blue-950 py-14">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-500/18 via-blue-950 to-blue-950"></div>
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <p className="text-center text-sm font-semibold text-zinc-400">
-          Trusted by operators who would rather make decisions than maintain dashboards
+        <p className="text-center text-sm font-semibold text-blue-100">
+          Powering recruitment across every industry
+          <span className="mt-2 block text-zinc-300">
+            AI-powered hiring for technical, operational, and business roles at scale.
+          </span>
         </p>
         <div className="relative mt-10 flex overflow-hidden">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-zinc-950 to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-zinc-950 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-blue-950 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-blue-950 to-transparent" />
           <motion.div
             className="flex w-max gap-4"
             animate={{ x: ["0%", "-33.333%"] }}
@@ -193,21 +259,14 @@ function SocialProof() {
                 className="group relative w-56 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5 px-6 py-6 text-center font-display text-lg font-semibold text-zinc-300 backdrop-blur-lg shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] transition-colors hover:border-blue-500/50 hover:bg-white/10"
                 key={`${logo}-${i}`}
               >
-                <motion.div
-                  className="absolute inset-0 w-full bg-gradient-to-r from-transparent via-blue-300/10 to-transparent"
-                  animate={{ x: ["-150%", "150%"] }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "linear",
-                    delay: (i % logos.length) * 0.4
-                  }}
-                />
                 <span className="relative z-10">{logo}</span>
               </div>
             ))}
           </motion.div>
         </div>
+        <p className="mt-8 text-center text-sm font-semibold text-blue-100">
+          2.4M+ Candidates • 50K+ Employers • 85+ Industries • AI-Powered Matching
+        </p>
       </div>
     </AnimatedSection>
   );
@@ -215,12 +274,12 @@ function SocialProof() {
 
 function ProductShowcase() {
   return (
-    <AnimatedSection className="bg-[#f7f8f4] py-24" id="product">
+    <AnimatedSection className="bg-[#edf7ff] py-16 sm:py-20" id="product">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionIntro
           eyebrow="Product showcase"
-          title="The dashboard stack your leadership team always wanted."
-          text="Analytics, AI assistance, workflows, reporting, and team activity rotate through one live workspace. Each layer is built from real components and live state."
+          title="The hiring intelligence stack your leadership team always wanted."
+          text="Recruitment analytics, AI assistance, workflow automation, workforce reporting, and recruiter activity rotate through one live workspace."
         />
         <div className="mt-10">
           <LiveProduct />
@@ -234,43 +293,50 @@ function FeatureSection() {
   const [activeFeature, setActiveFeature] = useState<string | null>(null);
 
   return (
-    <AnimatedSection className="relative overflow-hidden bg-zinc-50/50 py-24">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[400px] w-[800px] rounded-full bg-gradient-to-tr from-blue-300/30 via-indigo-300/30 to-rose-300/30 blur-[100px]" />
+    <AnimatedSection className="relative overflow-hidden bg-zinc-50/50 py-16 sm:py-20">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[400px] w-[800px] rounded-full bg-gradient-to-tr from-blue-300/34 via-sky-300/28 to-cyan-300/30 blur-[100px]" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionIntro
-          eyebrow="Features"
-          title="A calmer way to run high-stakes revenue work."
-          text="Source feels polished because it removes operational drag from the people carrying the number."
+          eyebrow="AI Hiring Intelligence"
+          title="AI that helps employers hire better talent faster."
+          text="Discover, evaluate, and hire qualified candidates across every industry with AI-powered talent intelligence."
         />
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature) => {
+          {features.map((feature, index) => {
             const Icon = feature.icon;
             const isActive = activeFeature === feature.title;
+            const style = featureCardStyles[index % featureCardStyles.length];
             return (
               <motion.article
                 className={cn(
-                  "relative cursor-pointer rounded-xl border p-6 transition-all duration-300 backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_8px_32px_rgba(0,0,0,0.06)]",
+                  "group relative min-h-64 cursor-pointer overflow-hidden rounded-xl border bg-gradient-to-br p-6 transition-all duration-300 backdrop-blur-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.75),0_12px_34px_rgba(15,23,42,0.08)]",
+                  style.bg,
                   isActive
-                    ? "border-zinc-950 bg-white/20 shadow-[0_0_0_1px_rgba(9,9,11,1)]"
-                    : "border-zinc-950/20 bg-white/5 hover:border-zinc-950/40 hover:bg-white/10"
+                    ? style.active
+                    : `${style.border} hover:shadow-[0_22px_55px_rgba(15,23,42,0.14)]`
                 )}
                 key={feature.title}
                 onClick={() => setActiveFeature(isActive ? null : feature.title)}
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.25 }}
               >
+                <div className={cn("absolute -right-12 -top-14 size-40 rounded-full blur-3xl transition-opacity duration-300", style.glow, isActive ? "opacity-100" : "opacity-55 group-hover:opacity-85")} />
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-70" />
+                <div className={cn("absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r opacity-80", style.icon)} />
                 <div className={cn(
-                  "mb-6 flex size-11 items-center justify-center rounded-lg transition-colors duration-300",
-                  isActive
-                    ? "bg-blue-500 text-white shadow-[0_8px_16px_rgba(59,130,246,0.24)]"
-                    : "bg-zinc-950 text-white"
+                  "relative mb-6 flex size-14 items-center justify-center rounded-lg bg-gradient-to-br text-white transition-all duration-300 shadow-[0_14px_28px_rgba(15,23,42,0.16)]",
+                  style.icon,
+                  isActive ? "scale-105" : "group-hover:scale-105"
                 )}>
                   <Icon className="size-5" />
                 </div>
-                <h3 className="text-lg font-semibold text-black">{feature.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-black">
+                <h3 className="relative text-xl font-semibold text-zinc-950">{feature.title}</h3>
+                <p className="relative mt-3 text-sm leading-6 text-zinc-700">
                   {feature.text}
                 </p>
+                <span className={cn("relative mt-6 inline-flex items-center rounded-full bg-white/70 px-3 py-1 text-xs font-semibold shadow-sm ring-1 ring-black/5", style.text)}>
+                  Live AI signal
+                </span>
               </motion.article>
             );
           })}
@@ -289,67 +355,68 @@ function InteractiveDemo() {
     // 2 = Workflow step 2
     // 3 = Workflow step 3
     // 4 = Workflow step 4 (resolved)
-    const timer = window.setInterval(() => setStep((value) => (value + 1) % 5), 2000);
+    const timer = window.setInterval(() => setStep((value) => (value + 1) % 5), 3200);
     return () => window.clearInterval(timer);
   }, []);
 
   return (
-    <AnimatedSection className="bg-zinc-950 py-24 text-white">
+    <AnimatedSection className="bg-blue-950 bg-[linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:42px_42px] py-16 text-white sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1fr] lg:items-center">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-blue-300">
-            Interactive demo
+            Live Talent Intelligence
           </p>
           <motion.h2
-            className="mt-4 font-display text-4xl font-semibold leading-tight bg-gradient-to-r from-blue-500 via-orange-400 to-blue-500 bg-[length:200%_auto] bg-clip-text text-transparent sm:text-5xl"
-            animate={{ backgroundPosition: ["0% 50%", "200% 50%"] }}
-            transition={{ duration: 2, ease: "linear", repeat: Infinity }}
+            className="animated-heading-gradient mt-4 bg-clip-text font-display text-3xl font-semibold leading-tight text-transparent sm:text-4xl"
           >
-            Watch work move before anyone opens another tab.
+            See hiring opportunities before your competitors do.
           </motion.h2>
-          <p className="mt-5 text-lg leading-8 text-zinc-300">
-            Source keeps decisions flowing by combining context, automation, and AI narration in one responsive surface.
+          <p className="mt-4 max-w-xl text-sm leading-6 text-zinc-300 sm:text-base sm:leading-7">
+            Track candidate availability, application velocity, interview readiness, salary expectations, and hiring signals across every industry in real time. AI continuously analyzes talent movement and surfaces the highest-value hiring opportunities instantly.
           </p>
           <Button className="mt-8" variant="tint">
-            Explore the workspace
+            Explore Live Talent Network
             <ArrowRight className="size-4" />
           </Button>
         </div>
         <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5 shadow-premium-lg backdrop-blur-md">
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-            {["Forecast", "Renewals", "Expansion", "Escalations", "Churn Risk", "New Logos"].map(
+            {[
+              "Active Candidates - 12.4K Live",
+              "New Applications - 1.8K Today",
+              "Interview Ready - 4.2K Candidates",
+              "Hiring Demand - +32% This Week",
+              "Skill Verified - 87% Profiles",
+              "Open Positions - 8.5K Roles"
+            ].map(
               (label, index) => {
-                const isAnomaly = step === 0 && label === "Renewals";
-                const isResolving = step > 0 && step < 6 && label === "Renewals";
+                const isAnomaly = step === 0 && label === "New Applications - 1.8K Today";
+                const isResolving = step > 0 && step < 6 && label === "New Applications - 1.8K Today";
                 
                 return (
                 <motion.div
                   className={cn(
                     "relative overflow-hidden rounded-lg border p-4 transition-all duration-500",
                     isAnomaly 
-                      ? "border-rose-500/50 bg-rose-500/10 shadow-[0_0_20px_rgba(244,63,94,0.3)]" 
+                      ? "border-cyan-400/60 bg-blue-500/12 shadow-[0_0_24px_rgba(56,189,248,0.36)]" 
                       : "border-white/5 bg-white/5 shadow-sm"
                   )}
                   key={label}
                   animate={{ y: isAnomaly ? -4 : 0 }}
                   transition={{ duration: 0.4 }}
                 >
-                  <div className={cn("flex items-center justify-between", isAnomaly ? "text-rose-400" : "text-white")}>
+                  <div className={cn("flex items-center justify-between", isAnomaly ? "text-cyan-300" : "text-white")}>
                     <span className="text-sm font-semibold">{label}</span>
-                    <Zap className={cn("size-4 transition-colors duration-500", isAnomaly ? "text-rose-400" : "text-blue-400")} />
+                    <Zap className={cn("size-4 transition-colors duration-500", isAnomaly ? "text-cyan-300" : "text-blue-400")} />
                   </div>
                   
                   {isAnomaly && (
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-rose-500/0 via-rose-500/10 to-rose-500/0 skew-x-12"
-                      animate={{ x: ["-200%", "200%"] }}
-                      transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/0 via-cyan-300/14 to-blue-500/0 skew-x-12" />
                   )}
 
                   <div className="mt-6 h-2 rounded-full bg-white/10 border-none">
                     <motion.div
-                      className={cn("h-full rounded-full transition-colors duration-500", isAnomaly ? "bg-rose-400 shadow-[0_0_10px_rgba(244,63,94,0.8)]" : "bg-blue-400")}
+                      className={cn("h-full rounded-full transition-colors duration-500", isAnomaly ? "bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.86)]" : "bg-blue-400")}
                       animate={{ 
                         width: isAnomaly 
                           ? "92%" 
@@ -368,8 +435,8 @@ function InteractiveDemo() {
                   {/* Live AI signal ping if anomalous */}
                   {isAnomaly && (
                     <span className="absolute top-4 right-10 flex size-2.5">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75"></span>
-                      <span className="relative inline-flex size-2.5 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(244,63,94,1)]"></span>
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-300 opacity-75"></span>
+                      <span className="relative inline-flex size-2.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,1)]"></span>
                     </span>
                   )}
                 </motion.div>
@@ -389,57 +456,53 @@ function InteractiveDemo() {
 function AISection() {
   const [tick, setTick] = useState(0);
   const liveMessages = [
-    "Scanning product usage across 18 enterprise accounts...",
-    "Found security review delay on three high-value opportunities.",
-    "Drafting CFO-ready recommendation with source evidence.",
-    "Syncing next actions to sales, success, and legal owners."
+    "Reading live candidate signals across priority roles...",
+    "Comparing skills, experience, salary fit, and availability...",
+    "Finding high-fit talent before competitors reach them...",
+    "Sending clear next steps to recruiters and hiring managers."
   ];
 
   const activeMessage = liveMessages[tick % liveMessages.length];
   const typedMessage = activeMessage.slice(0, 34 + ((tick * 9) % activeMessage.length));
 
   useEffect(() => {
-    const timer = window.setInterval(() => setTick((value) => value + 1), 850);
+    const timer = window.setInterval(() => setTick((value) => value + 1), 1800);
     return () => window.clearInterval(timer);
   }, []);
 
   return (
-    <AnimatedSection className="relative overflow-hidden bg-[#fbfbf7] py-32 text-zinc-900" id="ai">
+    <AnimatedSection className="relative overflow-hidden bg-[#eaf4ff] py-20 text-zinc-900 sm:py-24" id="ai">
       {/* Live motion background */}
-      <motion.div
+      <div
         className="absolute left-[-10%] top-0 h-96 w-[50rem] rounded-full bg-gradient-to-br from-blue-300/30 via-indigo-300/20 to-transparent blur-[120px]"
-        animate={{ x: [0, 100, 0], y: [0, 50, 0], opacity: [0.3, 0.6, 0.3] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.div
+      <div
         className="absolute right-[-10%] bottom-0 h-96 w-[50rem] rounded-full bg-gradient-to-tl from-cyan-300/30 via-blue-300/20 to-transparent blur-[120px]"
-        animate={{ x: [0, -100, 0], y: [0, -50, 0], opacity: [0.3, 0.6, 0.3] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
       />
 
       {/* Grid overlay for premium technical feel */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_20%,transparent_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(37,99,235,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(37,99,235,0.08)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_20%,transparent_100%)]" />
 
       <div className="relative mx-auto grid max-w-7xl gap-16 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         {/* Left Side: Capabilities */}
         <div className="relative z-10">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-blue-600">
-            AI Capabilities
+            AI Hiring Intelligence
           </p>
           <motion.h2
-            className="mt-6 font-display text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-6xl"
+            className="mt-5 font-display text-3xl font-semibold leading-[1.12] sm:text-4xl lg:text-5xl"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-600 bg-clip-text text-transparent">
-              Answers with judgment, context, and receipts.
+            <span className="animated-heading-gradient bg-clip-text text-transparent">
+              Clear hiring decisions, powered by real candidate evidence.
             </span>
           </motion.h2>
-          <p className="mt-6 text-lg leading-8 text-zinc-600">
-            Source does more than summarize. It connects the operational dots,
-            recommends the next move, and shows the evidence behind every
-            recommendation.
+          <p className="mt-5 max-w-xl text-sm leading-6 text-zinc-600 sm:text-base sm:leading-7">
+            Source turns resumes, assessments, interviews, salary expectations,
+            and market signals into simple hiring guidance your whole team can
+            trust.
           </p>
 
           <div className="mt-12 space-y-4 relative">
@@ -453,10 +516,10 @@ function AISection() {
             </div>
 
             {[
-              "Retention risk summaries with employee-level reasoning",
-              "Performance reviews drafted from trusted metrics",
-              "Autonomous handoffs across management, HR, and finance",
-              "Role-aware answers with privacy controls and approvals"
+              "Find qualified candidates by role, skill, location, and availability",
+              "Explain why each candidate is a strong or weak match",
+              "Move the right people from shortlist to interview faster",
+              "Give leaders real-time visibility into hiring quality and speed"
             ].map((capability, index) => {
               const active = tick % 4 === index;
               return (
@@ -528,15 +591,15 @@ function AISection() {
                 </motion.div>
                 <div>
                   <h3 className="text-xl font-bold text-zinc-900">Source AI</h3>
-                  <p className="text-sm font-medium text-zinc-500">Employee data reasoning</p>
+                  <p className="text-sm font-medium text-zinc-500">Live hiring decision engine</p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
+              <div className="flex items-center gap-2 rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1.5 shadow-[0_0_15px_rgba(14,165,233,0.16)]">
                 <span className="relative flex size-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500"></span>
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75"></span>
+                  <span className="relative inline-flex size-2.5 rounded-full bg-cyan-500"></span>
                 </span>
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
                   Live thinking
                 </span>
               </div>
@@ -576,9 +639,9 @@ function AISection() {
 
               <div className="space-y-3">
                 {[
-                  "Flight risk identified after engagement score dropped below the historical retention threshold.",
-                  "The Q3 attrition risk is concentrated in three engineering teams with delayed promotion cycles.",
-                  "Recommended action: flag for manager 1:1, review compensation bands, and notify HR business partner."
+                  "High-fit candidate found with verified skills, relevant experience, and active availability.",
+                  "Interview delay may reduce acceptance probability for three priority roles this week.",
+                  "Recommended action: review top matches, confirm salary range, and schedule interviews today."
                 ].map((message, index) => (
                   <motion.div
                     className={cn(
@@ -586,7 +649,7 @@ function AISection() {
                       tick % 3 === index
                         ? "border-blue-500/30 bg-blue-50 text-zinc-900 shadow-[0_0_15px_rgba(59,130,246,0.1)]"
                         : index === 1 
-                          ? "border-rose-200 bg-rose-50 text-rose-900" 
+                          ? "border-sky-200 bg-sky-50 text-blue-950" 
                           : "border-zinc-200 bg-white/60 text-zinc-600"
                     )}
                     animate={{
@@ -610,10 +673,10 @@ function AISection() {
             {/* Evidence Chips */}
             <div className="mt-6 grid grid-cols-4 gap-3">
               {[
-                "Survey sentiment",
-                "Tenure threshold crossed",
-                "Comp ratio lowered",
-                "1:1 frequency updated"
+                "Verified skills",
+                "Role match",
+                "Salary fit",
+                "Ready now"
               ].map((item, index) => (
                 <motion.div
                   className={cn(
@@ -652,19 +715,19 @@ function AISection() {
 
 function AutomationAnalytics() {
   return (
-    <AnimatedSection className="bg-white py-24">
+    <AnimatedSection className="bg-white py-16 sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-8 lg:grid-cols-2">
         <Panel
           icon={GitBranch}
-          title="Automation that respects the org chart."
-          text="Build workflows that know the customer, route to the right owner, and pause when human judgment matters."
-          stats={["99.98% uptime", "12K actions weekly", "8 approval paths"]}
+          title="Know every candidate and what they need next."
+          text="Source shows where each candidate is, why they fit the role, who must act next, and what could slow the hiring decision."
+          stats={["12.6K candidate updates", "4.2K interview ready", "10 approval paths"]}
         />
         <Panel
           icon={Gauge}
-          title="Analytics that explain movement."
-          text="Every chart comes with a narrative layer, so teams understand the change before the meeting starts."
-          stats={["4.8x faster QBRs", "37% less reporting work", "Live metric lineage"]}
+          title="See what is moving hiring forward."
+          text="Source explains candidate quality, screening progress, interview readiness, salary fit, and offer risk in clear language for every team."
+          stats={["4.7x faster shortlists", "35% fewer delays", "Live hiring clarity"]}
         />
       </div>
     </AnimatedSection>
@@ -676,35 +739,23 @@ function Integrations() {
   const secondRow = integrations.slice(6);
 
   return (
-    <AnimatedSection className="relative overflow-hidden bg-zinc-950 py-24">
-      <motion.div
+    <AnimatedSection className="relative overflow-hidden bg-blue-950 bg-[linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:42px_42px] py-16 sm:py-20">
+      <div
         className="absolute left-[-18%] top-20 h-52 w-[56rem] rounded-full bg-gradient-to-r from-blue-300/42 via-cyan-300/30 to-indigo-300/36 blur-3xl"
-        animate={{
-          x: ["-10%", "28%", "-10%"],
-          y: [0, 32, 0],
-          opacity: [0.44, 0.86, 0.44]
-        }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.div
-        className="absolute right-[-22%] bottom-8 h-52 w-[52rem] rounded-full bg-gradient-to-r from-rose-300/34 via-amber-200/34 to-emerald-300/34 blur-3xl"
-        animate={{
-          x: ["12%", "-24%", "12%"],
-          y: [18, -24, 18],
-          opacity: [0.36, 0.78, 0.36]
-        }}
-        transition={{ duration: 10.5, repeat: Infinity, ease: "easeInOut" }}
+      <div
+        className="absolute right-[-22%] bottom-8 h-52 w-[52rem] rounded-full bg-gradient-to-r from-sky-300/34 via-blue-200/34 to-cyan-300/34 blur-3xl"
       />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionIntro
           eyebrow="Integrations"
           title="Connect the systems you already trust."
-          text="Source becomes the operating layer above your CRM, warehouse, support desk, docs, and team chat."
+          text="Source becomes the hiring intelligence layer above your ATS, HRIS, assessments, sourcing tools, docs, and team chat."
           theme="dark"
         />
         <div className="relative mt-12 overflow-hidden py-4">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-zinc-950 to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-zinc-950 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-blue-950 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-blue-950 to-transparent" />
           <IntegrationMarquee items={firstRow} direction="left" />
           <IntegrationMarquee items={secondRow} direction="right" offset />
         </div>
@@ -748,55 +799,42 @@ function IntegrationCard({
   integration: string;
   index: number;
 }) {
+  const style = integrationCardStyles[index % integrationCardStyles.length];
+
   return (
-    <motion.div
-      className="group relative flex min-h-20 w-72 shrink-0 items-center gap-4 overflow-hidden rounded-lg border border-white/10 bg-white/5 p-4 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] backdrop-blur-xl sm:w-80 transition-colors hover:border-white/20 hover:bg-white/10"
-      animate={{
-        y: [0, index % 2 === 0 ? -7 : 7, 0],
-        rotate: [0, index % 2 === 0 ? 0.35 : -0.35, 0]
-      }}
-      whileHover={{
-        y: -12,
-        scale: 1.04,
-        transition: { duration: 0.24 }
-      }}
-      transition={{
-        duration: 4 + (index % 5) * 0.28,
-        repeat: Infinity,
-        ease: "easeInOut",
-        delay: index * 0.04
-      }}
+    <div
+      className={cn(
+        "group relative flex min-h-20 w-72 shrink-0 items-center gap-4 overflow-hidden rounded-lg border p-4 shadow-[0_8px_32px_0_rgba(14,165,233,0.16)] backdrop-blur-xl sm:w-80 transition-colors",
+        style.border,
+        style.bg
+      )}
     >
-      <motion.span
+      <span
         className={cn(
-          "flex size-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br text-white shadow-premium-sm",
+          "relative z-10 flex size-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br text-white shadow-premium-sm",
           integrationAccents[index % integrationAccents.length]
         )}
-        animate={{ rotate: [0, 10, -10, 0], scale: [1, 1.1, 1] }}
-        transition={{
-          duration: 2.7 + (index % 4) * 0.22,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
       >
         <Globe2 className="size-4" />
-      </motion.span>
-      <span className="text-base font-semibold text-white">
+      </span>
+      <span className="relative z-10 text-base font-semibold text-white">
         {integration}
       </span>
-      <span className="ml-auto size-2 rounded-full bg-blue-400 shadow-[0_0_18px_rgba(96,165,250,0.85)]" />
-    </motion.div>
+      <span
+        className={cn("relative z-10 ml-auto size-2 rounded-full", style.dot)}
+      />
+    </div>
   );
 }
 
 function CustomerStories() {
   return (
-    <AnimatedSection className="bg-white py-24" id="customers">
+    <AnimatedSection className="bg-white py-16 sm:py-20" id="outcomes">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionIntro
-          eyebrow="Customer stories"
-          title="Built for teams that operate with taste and urgency."
-          text="Revenue organizations use Source to replace fragile rituals with trusted systems."
+          eyebrow="Hiring outcomes"
+          title="Built for hiring teams that operate with urgency."
+          text="Enterprise employers use Source to replace fragile recruiting rituals with trusted talent intelligence."
         />
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {stories.map((story) => (
@@ -804,12 +842,12 @@ function CustomerStories() {
               className="rounded-lg border border-zinc-200 bg-white p-6 shadow-premium-sm"
               key={story.company}
             >
-              <div className="mb-5 flex gap-1 text-amber-400">
+              <div className="mb-5 flex gap-1 text-blue-400">
                 {Array.from({ length: 5 }).map((_, index) => (
                   <Star className="size-4 fill-current" key={index} />
                 ))}
               </div>
-              <p className="text-lg leading-8 text-zinc-800">
+              <p className="text-base leading-7 text-zinc-800">
                 &ldquo;{story.quote}&rdquo;
               </p>
               <div className="mt-8 flex items-end justify-between gap-4">
@@ -834,12 +872,12 @@ function CustomerStories() {
 
 function Pricing() {
   return (
-    <AnimatedSection className="bg-[#fbfbf7] py-24" id="pricing">
+    <AnimatedSection className="bg-[#edf7ff] py-16 sm:py-20" id="pricing">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionIntro
           eyebrow="Pricing"
-          title="Start clean. Scale without redesigning operations."
-          text="Choose the operating layer that fits the team you are today and the company you are becoming."
+          title="Start clean. Scale without redesigning recruiting."
+          text="Choose the hiring intelligence layer that fits the talent team you are today and the workforce you are building."
         />
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {pricing.map((plan) => (
@@ -847,7 +885,7 @@ function Pricing() {
               className={cn(
                 "rounded-lg border p-6 shadow-premium-sm",
                 plan.highlighted
-                  ? "border-zinc-950 bg-zinc-950 text-white shadow-premium"
+                  ? "border-orange-500 bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-premium"
                   : "border-zinc-200 bg-white"
               )}
               key={plan.name}
@@ -855,13 +893,13 @@ function Pricing() {
               <div className="flex items-center justify-between">
                 <h3 className="text-xl font-semibold">{plan.name}</h3>
                 {plan.highlighted ? (
-                  <span className="rounded-full bg-blue-400 px-3 py-1 text-xs font-semibold text-zinc-950">
+                  <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-orange-700">
                     Most chosen
                   </span>
                 ) : null}
               </div>
               <div className="mt-6 flex items-end gap-2">
-                <span className="font-display text-5xl font-semibold">
+                <span className="font-display text-4xl font-semibold">
                   {plan.price}
                 </span>
                 {plan.price !== "Custom" ? (
@@ -907,12 +945,12 @@ function Pricing() {
 
 function FAQ() {
   return (
-    <AnimatedSection className="bg-white py-24">
+    <AnimatedSection className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <SectionIntro
           eyebrow="FAQ"
           title="For the questions that come right before the demo."
-          text="A few practical details for teams evaluating Source as a core operating layer."
+          text="A few practical details for teams evaluating Source as a core hiring intelligence layer."
         />
         <div className="mt-10 divide-y divide-zinc-200 rounded-lg border border-zinc-200 bg-white shadow-premium-sm">
           {faqs.map((faq) => (
@@ -935,44 +973,17 @@ function FAQ() {
   );
 }
 
-function FinalCTA() {
-  return (
-    <section className="bg-zinc-950 px-5 py-24 text-white sm:px-8">
-      <div className="mx-auto max-w-6xl rounded-lg border border-white/10 bg-white/[0.04] px-6 py-16 text-center shadow-premium-lg sm:px-12">
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-blue-300">
-          Start operating clearly
-        </p>
-        <h2 className="mx-auto mt-4 max-w-4xl font-display text-4xl font-semibold leading-tight sm:text-6xl">
-          Give every revenue meeting a source of truth that is already awake.
-        </h2>
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
-          Bring your systems, your workflows, and your executive cadence into one AI workspace built for trust.
-        </p>
-        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button size="lg" variant="tint">
-            Start free trial
-            <ArrowRight className="size-4" />
-          </Button>
-          <Button size="lg" variant="secondary">
-            Contact sales
-          </Button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Footer() {
   return (
-    <footer className="bg-[#f7f8f4] py-10">
+    <footer className="bg-[#edf7ff] py-10">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-zinc-950 text-white">
+          <span className="flex size-9 items-center justify-center rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 text-white">
             <Cpu className="size-4" />
           </span>
           <div>
             <p className="font-display font-semibold">Source</p>
-            <p className="text-sm text-zinc-500">AI operating system for revenue teams</p>
+            <p className="text-sm text-zinc-500">AI hiring intelligence platform for employers</p>
           </div>
         </div>
         <div className="flex flex-wrap gap-4 text-sm font-semibold text-zinc-500">
@@ -998,104 +1009,91 @@ function Panel({
   stats: string[];
 }) {
   const [tick, setTick] = useState(0);
-  const isAutomation = title.includes("Automation");
+  const isAutomation = title.includes("candidate");
   const feed = isAutomation
     ? [
-        "Routing enterprise approval to RevOps",
-        "Renewal risk workflow completed",
-        "Legal handoff synced to Slack",
-        "Customer owner reassigned automatically"
+        "Candidate profile updated with verified skills",
+        "Recruiter action needed on shortlisted talent",
+        "Interview panel received candidate brief",
+        "Offer approval routed to the right owner"
       ]
     : [
-        "Forecast variance explained",
-        "Board narrative refreshed",
-        "Metric lineage verified",
-        "QBR insight generated"
+        "Screening delay explained in plain language",
+        "Interview readiness refreshed for priority roles",
+        "Strong-fit candidate group identified",
+        "Offer risk surfaced before decision meeting"
       ];
 
   useEffect(() => {
     const timer = window.setInterval(() => {
       setTick((value) => value + 1);
-    }, 900);
+    }, 2200);
 
     return () => window.clearInterval(timer);
   }, []);
 
   const liveStats = stats.map((stat, index) => {
-    if (stat.includes("99.98")) {
-      return `${(99.94 + ((tick + index) % 5) / 100).toFixed(2)}% uptime`;
+    if (stat.includes("12.6K")) {
+      return `${(12.4 + ((tick + index) % 5) / 10).toFixed(1)}K candidate updates`;
     }
 
-    if (stat.includes("12K")) {
-      return `${(12 + ((tick + index) % 8) / 10).toFixed(1)}K actions weekly`;
+    if (stat.includes("4.2K")) {
+      return `${(4.0 + ((tick + index) % 5) / 10).toFixed(1)}K interview ready`;
     }
 
     if (stat.includes("8 approval")) {
       return `${8 + ((tick + index) % 3)} approval paths`;
     }
 
-    if (stat.includes("4.8x")) {
-      return `${(4.6 + ((tick + index) % 5) / 10).toFixed(1)}x faster QBRs`;
+    if (stat.includes("10 approval")) {
+      return `${10 + ((tick + index) % 3)} approval paths`;
     }
 
-    if (stat.includes("37%")) {
-      return `${34 + ((tick + index) % 7)}% less reporting work`;
+    if (stat.includes("4.7x")) {
+      return `${(4.6 + ((tick + index) % 5) / 10).toFixed(1)}x faster shortlists`;
     }
 
-    return tick % 2 === 0 ? "Live metric lineage" : "Lineage verified now";
+    if (stat.includes("35%")) {
+      return `${33 + ((tick + index) % 6)}% fewer delays`;
+    }
+
+    return tick % 2 === 0 ? "Live hiring clarity" : "Clarity refreshed now";
   });
 
   return (
-    <motion.article
-      className="relative overflow-hidden rounded-lg border border-zinc-200 bg-[#fbfbf7] p-7 shadow-premium-sm"
-      whileHover={{ y: -6 }}
-      transition={{ duration: 0.3 }}
+    <article
+      className="relative overflow-hidden rounded-lg border border-blue-100 bg-[#f3f9ff] p-7 shadow-premium-sm"
     >
-      <motion.div
+      <div
         className={cn(
           "absolute -right-24 -top-24 h-64 w-64 rounded-full blur-3xl",
-          isAutomation ? "bg-blue-300/28" : "bg-indigo-300/28"
+          isAutomation ? "bg-blue-300/28" : "bg-sky-300/28"
         )}
-        animate={{
-          x: [0, -34, 0],
-          y: [0, 28, 0],
-          opacity: [0.34, 0.72, 0.34]
-        }}
-        transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.div
+      <div
         className={cn(
           "absolute -bottom-28 left-12 h-56 w-72 rounded-full blur-3xl",
-          isAutomation ? "bg-amber-200/30" : "bg-rose-200/30"
+          isAutomation ? "bg-cyan-200/30" : "bg-blue-200/30"
         )}
-        animate={{
-          x: [0, 38, 0],
-          opacity: [0.22, 0.58, 0.22]
-        }}
-        transition={{ duration: 7.2, repeat: Infinity, ease: "easeInOut" }}
       />
 
       <div className="relative flex items-start justify-between gap-4">
-        <motion.div
+        <div
           className="flex size-16 items-center justify-center rounded-lg bg-white text-zinc-950 shadow-premium"
-          animate={{ y: [0, -7, 0], rotate: [0, 2, -2, 0] }}
-          transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
         >
           <Icon className="size-6" />
-        </motion.div>
-        <div className="flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1 text-xs font-semibold text-emerald-700 backdrop-blur">
-          <motion.span
-            className="size-2 rounded-full bg-emerald-500"
-            animate={{ scale: [1, 1.65, 1], opacity: [1, 0.45, 1] }}
-            transition={{ duration: 1.2, repeat: Infinity }}
+        </div>
+        <div className="flex items-center gap-2 rounded-full border border-cyan-200 bg-white/80 px-3 py-1 text-xs font-semibold text-blue-700 backdrop-blur">
+          <span
+            className="size-2 rounded-full bg-cyan-400"
           />
           Live running
         </div>
       </div>
-      <h3 className="relative mt-8 font-display text-3xl font-semibold leading-tight">
+      <h3 className="relative mt-7 font-display text-2xl font-semibold leading-tight">
         {title}
       </h3>
-      <p className="relative mt-4 text-base leading-7 text-zinc-600">{text}</p>
+      <p className="relative mt-4 text-sm leading-6 text-zinc-600">{text}</p>
 
       <div className="relative mt-7 rounded-lg border border-zinc-200 bg-white/72 p-4 backdrop-blur-xl">
         <div className="mb-4 flex items-center justify-between">
@@ -1118,14 +1116,14 @@ function Panel({
                 "rounded-t-lg bg-gradient-to-t",
                 isAutomation
                   ? "from-blue-500 to-cyan-300"
-                  : "from-indigo-500 to-rose-300"
+                  : "from-sky-500 to-blue-300"
               )}
               key={index}
               animate={{
                 height: `${28 + ((tick * 11 + index * 13) % 68)}%`,
                 opacity: [0.62, 1, 0.62]
               }}
-              transition={{ duration: 0.72, ease: "easeOut" }}
+              transition={{ duration: 1.8, ease: "easeOut" }}
             />
           ))}
         </div>
@@ -1133,23 +1131,9 @@ function Panel({
 
       <div className="relative mt-4 grid gap-3 sm:grid-cols-3">
         {liveStats.map((stat, index) => (
-          <motion.div
+          <div
             className="overflow-hidden rounded-lg border border-zinc-200 bg-white/[0.78] p-4 text-sm font-semibold text-zinc-700 backdrop-blur-xl"
             key={`${stat}-${index}`}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{
-              opacity: 1,
-              y: [0, index % 2 === 0 ? -3 : 3, 0],
-              borderColor: tick % 3 === index ? "#3b82f6" : "#e4e4e7"
-            }}
-            transition={{
-              y: {
-                duration: 2.4 + index * 0.25,
-                repeat: Infinity,
-                ease: "easeInOut"
-              },
-              borderColor: { duration: 0.35 }
-            }}
           >
             <motion.span
               className="block"
@@ -1166,16 +1150,16 @@ function Panel({
                   "h-full rounded-full bg-gradient-to-r",
                   isAutomation
                     ? "from-blue-400 to-cyan-400"
-                    : "from-indigo-400 to-rose-400"
+                    : "from-sky-400 to-blue-500"
                 )}
                 animate={{ width: `${52 + ((tick + index * 7) % 42)}%` }}
                 transition={{ duration: 0.55 }}
               />
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -1195,7 +1179,7 @@ function SectionIntro({
   return (
     <div
       className={cn(
-        "mx-auto max-w-3xl",
+        "mx-auto max-w-2xl",
         align === "center" ? "text-center" : "mx-0 text-left"
       )}
     >
@@ -1203,13 +1187,11 @@ function SectionIntro({
         {eyebrow}
       </p>
       <motion.h2
-        className="mt-4 font-display text-4xl font-semibold leading-tight bg-gradient-to-r from-blue-500 via-orange-400 to-blue-500 bg-[length:200%_auto] bg-clip-text text-transparent sm:text-5xl"
-        animate={{ backgroundPosition: ["0% 50%", "200% 50%"] }}
-        transition={{ duration: 2, ease: "linear", repeat: Infinity }}
+        className="animated-heading-gradient mt-3 bg-clip-text font-display text-3xl font-semibold leading-tight text-transparent sm:text-4xl"
       >
         {title}
       </motion.h2>
-      <p className={cn("mt-5 text-lg leading-8", theme === "dark" ? "text-zinc-300" : "text-zinc-600")}>{text}</p>
+      <p className={cn("mt-4 text-sm leading-6 sm:text-base sm:leading-7", theme === "dark" ? "text-zinc-300" : "text-zinc-600")}>{text}</p>
     </div>
   );
 }

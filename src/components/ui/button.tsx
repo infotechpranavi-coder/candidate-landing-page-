@@ -10,11 +10,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-zinc-950 text-white shadow-premium-sm hover:-translate-y-0.5 hover:bg-zinc-800",
+          "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-[0_18px_45px_rgba(249,115,22,0.28)] hover:-translate-y-0.5 hover:from-orange-600 hover:to-amber-500",
         secondary:
           "border border-zinc-200 bg-white/80 text-zinc-950 shadow-premium-sm backdrop-blur hover:-translate-y-0.5 hover:border-zinc-300 hover:bg-white",
-        ghost: "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950",
-        tint: "bg-blue-500 text-white shadow-[0_18px_45px_rgba(59,130,246,0.26)] hover:-translate-y-0.5 hover:bg-blue-600"
+        ghost: "text-zinc-700 hover:bg-orange-50 hover:text-orange-700",
+        tint: "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-[0_18px_45px_rgba(249,115,22,0.28)] hover:-translate-y-0.5 hover:from-orange-600 hover:to-amber-500"
       },
       size: {
         default: "h-11 px-5",
